@@ -1,4 +1,3 @@
-
 import React from "react";
 import { motion } from "framer-motion";
 import { Button } from "./ui/Button";
@@ -18,11 +17,11 @@ const ProductSpotlight: React.FC<ProductSpotlightProps> = ({ onInteract, whatsap
   ];
 
   return (
-    <section className="py-20 md:py-32 bg-white overflow-hidden relative">
+    <section className="py-16 md:py-32 bg-white overflow-hidden relative">
       <div className="absolute top-0 right-0 w-1/2 h-full bg-amber-50/50 -skew-x-12 translate-x-20 z-0 hidden lg:block" />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-20 items-center">
           
           {/* Text Content */}
           <motion.div 
@@ -30,7 +29,7 @@ const ProductSpotlight: React.FC<ProductSpotlightProps> = ({ onInteract, whatsap
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="order-2 lg:order-1"
+            className="order-2 lg:order-1 text-center lg:text-left"
           >
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-sm font-bold mb-6">
               <span className="relative flex h-2 w-2">
@@ -40,19 +39,19 @@ const ProductSpotlight: React.FC<ProductSpotlightProps> = ({ onInteract, whatsap
               Lançamento Exclusivo
             </div>
             
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 mb-6 leading-tight">
+            <h2 className="text-3xl md:text-5xl lg:text-6xl font-black text-gray-900 mb-6 leading-tight">
               Invicta Yakuza <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-yellow-500">
                 Gold Edition
               </span>
             </h2>
             
-            <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+            <p className="text-base md:text-lg text-gray-600 mb-8 leading-relaxed max-w-lg mx-auto lg:mx-0">
               Não é apenas um relógio, é uma joia. O design inspirado na arte oriental encontra a precisão suíça. 
               Disponível em quantidade extremamente limitada para clientes seletos.
             </p>
 
-            <ul className="space-y-4 mb-10">
+            <ul className="space-y-4 mb-10 text-left max-w-md mx-auto lg:mx-0">
               {features.map((feature, i) => (
                 <motion.li 
                   key={i}
@@ -60,7 +59,7 @@ const ProductSpotlight: React.FC<ProductSpotlightProps> = ({ onInteract, whatsap
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="flex items-center gap-3 text-gray-700 font-medium"
+                  className="flex items-center gap-3 text-gray-700 font-medium text-sm md:text-base"
                 >
                   <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0" />
                   {feature}
@@ -68,10 +67,10 @@ const ProductSpotlight: React.FC<ProductSpotlightProps> = ({ onInteract, whatsap
               ))}
             </ul>
 
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <Button 
                 size="lg" 
-                className="bg-gray-900 hover:bg-gray-800 text-white px-8"
+                className="bg-gray-900 hover:bg-gray-800 text-white px-8 w-full sm:w-auto"
                 onClick={() => {
                   onInteract();
                   window.open(`${whatsappLink}?text=Quero saber mais sobre o Yakuza Gold`, '_blank');
@@ -83,13 +82,13 @@ const ProductSpotlight: React.FC<ProductSpotlightProps> = ({ onInteract, whatsap
               <Button 
                 variant="outline" 
                 size="lg"
-                className="border-2 border-gray-200 hover:border-amber-500 hover:bg-amber-50 text-gray-900"
+                className="border-2 border-gray-200 hover:border-amber-500 hover:bg-amber-50 text-gray-900 w-full sm:w-auto"
                 onClick={() => {
                     const catalog = document.getElementById('collection');
                     catalog?.scrollIntoView({ behavior: 'smooth' });
                 }}
               >
-                Ver Coleção Completa
+                Ver Coleção
               </Button>
             </div>
           </motion.div>
@@ -102,7 +101,7 @@ const ProductSpotlight: React.FC<ProductSpotlightProps> = ({ onInteract, whatsap
             transition={{ duration: 0.8 }}
             className="order-1 lg:order-2 relative"
           >
-            <div className="relative z-10">
+            <div className="relative z-10 px-4">
               <motion.img 
                 src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6903cdd194e55e1e5bf83bec/2cec5eb8a_WhatsAppImage2025-10-30at1752591.jpg"
                 alt="Invicta Yakuza Special Edition"

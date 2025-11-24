@@ -143,7 +143,7 @@ const AdminPanel: React.FC<AdminPanelProps> = ({
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center px-4">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center px-2 sm:px-4">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -156,24 +156,24 @@ const AdminPanel: React.FC<AdminPanelProps> = ({
             initial={{ scale: 0.95, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 20 }}
-            className="relative w-full max-w-4xl bg-gray-50 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
+            className="relative w-full max-w-5xl bg-gray-50 rounded-xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[95vh] flex flex-col"
           >
             {/* Header */}
-            <div className="bg-gray-900 p-6 flex justify-between items-center text-white shrink-0">
+            <div className="bg-gray-900 p-4 sm:p-6 flex justify-between items-center text-white shrink-0">
               <div className="flex items-center gap-2">
                 <Edit3 className="w-5 h-5 text-amber-500" />
-                <h2 className="text-xl font-bold">Painel do Dono</h2>
+                <h2 className="text-lg sm:text-xl font-bold">Painel do Dono</h2>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1 sm:gap-2">
                 {isAuthenticated && (
                   <Button 
                     variant="ghost" 
                     size="sm" 
                     onClick={handleLogout}
-                    className="text-gray-400 hover:text-white hover:bg-gray-800 mr-2"
+                    className="text-gray-400 hover:text-white hover:bg-gray-800 text-xs sm:text-sm px-2 sm:px-4"
                   >
-                    <LogOut className="w-4 h-4 mr-2" />
-                    Sair
+                    <LogOut className="w-4 h-4 sm:mr-2" />
+                    <span className="hidden sm:inline">Sair</span>
                   </Button>
                 )}
                 <button onClick={onClose} className="p-2 hover:bg-gray-800 rounded-full transition-colors">
@@ -185,8 +185,8 @@ const AdminPanel: React.FC<AdminPanelProps> = ({
             {/* Content */}
             <div className="p-0 overflow-hidden flex-1 flex flex-col">
               {!isAuthenticated ? (
-                <div className="flex-1 overflow-y-auto p-6">
-                    <div className="max-w-xs mx-auto text-center py-12">
+                <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+                    <div className="max-w-xs mx-auto text-center py-8 sm:py-12">
                     <div className="bg-white p-4 rounded-full inline-block mb-4 shadow-md">
                         <Lock className="w-8 h-8 text-amber-500" />
                     </div>
@@ -227,99 +227,120 @@ const AdminPanel: React.FC<AdminPanelProps> = ({
               ) : (
                 <>
                   {/* Tabs */}
-                  <div className="flex border-b bg-white">
+                  <div className="flex border-b bg-white shrink-0">
                     <button
                       onClick={() => setActiveTab('products')}
                       className={cn(
-                        "flex-1 py-4 text-sm font-medium border-b-2 transition-colors flex items-center justify-center gap-2",
+                        "flex-1 py-3 sm:py-4 text-sm font-medium border-b-2 transition-colors flex items-center justify-center gap-2",
                         activeTab === 'products' ? "border-amber-500 text-amber-600 bg-amber-50/50" : "border-transparent text-gray-500 hover:text-gray-700"
                       )}
                     >
                       <Watch className="w-4 h-4" />
-                      Produtos ({localProducts.length})
+                      Produtos
                     </button>
                     <button
                       onClick={() => setActiveTab('artists')}
                       className={cn(
-                        "flex-1 py-4 text-sm font-medium border-b-2 transition-colors flex items-center justify-center gap-2",
+                        "flex-1 py-3 sm:py-4 text-sm font-medium border-b-2 transition-colors flex items-center justify-center gap-2",
                         activeTab === 'artists' ? "border-purple-500 text-purple-600 bg-purple-50/50" : "border-transparent text-gray-500 hover:text-gray-700"
                       )}
                     >
                       <Sparkles className="w-4 h-4" />
-                      Artistas VIPs ({localArtists.length})
+                      Artistas VIPs
                     </button>
                   </div>
 
                   {/* Tab Content */}
-                  <div className="flex-1 overflow-y-auto p-6 bg-gray-50/50">
+                  <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-gray-50/50">
                     {/* Controls */}
-                    <div className="flex justify-between items-center mb-6">
-                        <h3 className="font-bold text-gray-700">
+                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-3 sm:gap-0">
+                        <h3 className="font-bold text-gray-700 text-lg">
                           {activeTab === 'products' ? "Gerenciar Relógios" : "Gerenciar Artistas"}
                         </h3>
-                        <div className="flex gap-2">
-                          <Button variant="outline" size="sm" onClick={onReset} className="text-red-600 hover:bg-red-50 border-red-200">
+                        <div className="flex gap-2 w-full sm:w-auto">
+                          <Button variant="outline" size="sm" onClick={onReset} className="flex-1 sm:flex-none text-red-600 hover:bg-red-50 border-red-200">
                             <RotateCcw className="w-4 h-4 mr-2" />
-                            Restaurar Tudo
+                            Restaurar
                           </Button>
-                          <Button variant="outline" size="sm" onClick={activeTab === 'products' ? handleAddNewProduct : handleAddNewArtist}>
+                          <Button variant="outline" size="sm" onClick={activeTab === 'products' ? handleAddNewProduct : handleAddNewArtist} className="flex-1 sm:flex-none">
                             <Plus className="w-4 h-4 mr-2" />
-                            {activeTab === 'products' ? "Novo Relógio" : "Novo Artista"}
+                            Novo
                           </Button>
                         </div>
                     </div>
 
                     {/* Products Grid */}
                     {activeTab === 'products' && (
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
                             {localProducts.map((product) => (
                             <div key={product.id} className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm relative group hover:border-amber-300 transition-colors">
-                                <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                                <div className="absolute top-2 right-2 flex gap-1 z-10">
                                     <button 
                                         onClick={() => handleDeleteProduct(product.id)}
-                                        className="p-1.5 bg-red-100 text-red-600 rounded-md hover:bg-red-200"
+                                        className="p-2 bg-red-100 text-red-600 rounded-md hover:bg-red-200 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
                                         title="Excluir produto"
                                     >
                                         <Trash2 className="w-4 h-4" />
                                     </button>
                                 </div>
 
-                                <div className="flex gap-4 mb-4">
-                                <div className="w-20 h-20 rounded-lg overflow-hidden bg-gray-100 shrink-0 border border-gray-200 relative">
-                                    {product.image ? (
+                                <div className="flex flex-col sm:flex-row gap-4 mb-4">
+                                  <div className="w-full sm:w-24 h-40 sm:h-24 rounded-lg overflow-hidden bg-gray-100 shrink-0 border border-gray-200 relative">
+                                     {product.image ? (
                                         <img src={product.image} alt="" className="w-full h-full object-cover" />
-                                    ) : (
+                                     ) : (
                                         <div className="w-full h-full flex items-center justify-center text-gray-300">
                                             <ImageIcon className="w-8 h-8" />
                                         </div>
-                                    )}
-                                </div>
-                                <div className="flex-1 space-y-3">
+                                     )}
+                                  </div>
+                                  <div className="flex-1 space-y-3 pt-2 sm:pt-0">
                                     <div>
-                                    <Label className="text-xs text-gray-500 mb-1">Nome do Relógio</Label>
-                                    <Input 
-                                        value={product.name} 
-                                        onChange={(e) => handleSaveProduct(product.id, 'name', e.target.value)}
-                                    />
+                                      <Label className="text-xs text-gray-500 mb-1">Nome do Relógio</Label>
+                                      <Input 
+                                          value={product.name} 
+                                          onChange={(e) => handleSaveProduct(product.id, 'name', e.target.value)}
+                                          className="font-medium"
+                                      />
                                     </div>
+                                    <div className="hidden sm:block">
+                                        <Label className="text-xs text-gray-500 mb-1">Descrição</Label>
+                                        <Input 
+                                        value={product.description} 
+                                        onChange={(e) => handleSaveProduct(product.id, 'description', e.target.value)}
+                                        className="text-sm"
+                                        />
+                                    </div>
+                                  </div>
                                 </div>
+
+                                <div className="sm:hidden mb-3">
+                                    <Label className="text-xs text-gray-500 mb-1">Descrição</Label>
+                                    <Input 
+                                    value={product.description} 
+                                    onChange={(e) => handleSaveProduct(product.id, 'description', e.target.value)}
+                                    />
                                 </div>
                                 
                                 <div className="space-y-3">
                                 <div>
                                     <Label className="text-xs text-gray-500 mb-1">Imagem (URL ou Upload)</Label>
-                                    <div className="flex gap-2">
-                                        <div className="flex items-center justify-center w-10 bg-gray-100 rounded border border-gray-200 shrink-0">
+                                    <div className="flex flex-col sm:flex-row gap-2">
+                                        <div className="hidden sm:flex items-center justify-center w-10 bg-gray-100 rounded border border-gray-200 shrink-0">
                                             <ImageIcon className="w-4 h-4 text-gray-400" />
                                         </div>
                                         <Input 
                                             value={product.image} 
                                             onChange={(e) => handleSaveProduct(product.id, 'image', e.target.value)}
-                                            className="text-xs font-mono"
-                                            placeholder="https://... ou use o botão ao lado"
+                                            className="text-xs font-mono flex-1"
+                                            placeholder="https://... ou botão upload"
                                         />
-                                        <label className="cursor-pointer bg-amber-500 hover:bg-amber-600 text-white p-2 rounded-md flex items-center justify-center shrink-0 w-10 h-10 transition-colors shadow-sm" title="Upload do Computador">
-                                            <Upload className="w-4 h-4" />
+                                        <label className="cursor-pointer bg-amber-500 hover:bg-amber-600 text-white p-2 rounded-md flex items-center justify-center shrink-0 h-10 transition-colors shadow-sm w-full sm:w-10">
+                                            <div className="flex items-center gap-2 sm:hidden">
+                                                <Upload className="w-4 h-4" />
+                                                <span className="text-sm font-medium">Enviar Foto</span>
+                                            </div>
+                                            <Upload className="w-4 h-4 hidden sm:block" />
                                             <input 
                                                 type="file" 
                                                 className="hidden" 
@@ -329,13 +350,6 @@ const AdminPanel: React.FC<AdminPanelProps> = ({
                                         </label>
                                     </div>
                                 </div>
-                                <div>
-                                    <Label className="text-xs text-gray-500 mb-1">Descrição</Label>
-                                    <Input 
-                                    value={product.description} 
-                                    onChange={(e) => handleSaveProduct(product.id, 'description', e.target.value)}
-                                    />
-                                </div>
                                 </div>
                             </div>
                             ))}
@@ -344,21 +358,21 @@ const AdminPanel: React.FC<AdminPanelProps> = ({
 
                     {/* Artists Grid */}
                     {activeTab === 'artists' && (
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                              {localArtists.map((artist) => (
                                 <div key={artist.id} className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm relative group hover:border-purple-300 transition-colors">
-                                    <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                                    <div className="absolute top-2 right-2 flex gap-1 z-10">
                                         <button 
                                             onClick={() => handleDeleteArtist(artist.id)}
-                                            className="p-1.5 bg-red-100 text-red-600 rounded-md hover:bg-red-200"
+                                            className="p-2 bg-red-100 text-red-600 rounded-md hover:bg-red-200 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
                                             title="Excluir artista"
                                         >
                                             <Trash2 className="w-4 h-4" />
                                         </button>
                                     </div>
 
-                                    <div className="flex flex-col items-center mb-4">
-                                        <div className="w-24 h-24 rounded-full overflow-hidden bg-gray-100 border-2 border-purple-200 relative mb-3">
+                                    <div className="flex flex-row sm:flex-col items-center gap-4 sm:gap-0 mb-4">
+                                        <div className="w-16 h-16 sm:w-24 sm:h-24 rounded-full overflow-hidden bg-gray-100 border-2 border-purple-200 relative mb-0 sm:mb-3 shrink-0">
                                             {artist.image ? (
                                                 <img src={artist.image} alt="" className="w-full h-full object-cover" />
                                             ) : (
@@ -368,29 +382,33 @@ const AdminPanel: React.FC<AdminPanelProps> = ({
                                             )}
                                         </div>
                                         <div className="w-full">
-                                            <Label className="text-xs text-center text-gray-500 mb-1">Nome do Artista</Label>
+                                            <Label className="text-xs text-left sm:text-center text-gray-500 mb-1">Nome do Artista</Label>
                                             <Input 
                                                 value={artist.name} 
                                                 onChange={(e) => handleSaveArtist(artist.id, 'name', e.target.value)}
-                                                className="text-center font-bold"
+                                                className="text-left sm:text-center font-bold"
                                             />
                                         </div>
                                     </div>
 
                                     <div>
                                         <Label className="text-xs text-gray-500 mb-1">Foto (URL ou Upload)</Label>
-                                        <div className="flex gap-2">
-                                            <div className="flex items-center justify-center w-10 bg-gray-100 rounded border border-gray-200 shrink-0">
+                                        <div className="flex flex-col sm:flex-row gap-2">
+                                            <div className="hidden sm:flex items-center justify-center w-10 bg-gray-100 rounded border border-gray-200 shrink-0">
                                                 <ImageIcon className="w-4 h-4 text-gray-400" />
                                             </div>
                                             <Input 
                                                 value={artist.image} 
                                                 onChange={(e) => handleSaveArtist(artist.id, 'image', e.target.value)}
-                                                className="text-xs font-mono"
-                                                placeholder="https://... ou botão >"
+                                                className="text-xs font-mono flex-1"
+                                                placeholder="https://... ou upload"
                                             />
-                                            <label className="cursor-pointer bg-purple-500 hover:bg-purple-600 text-white p-2 rounded-md flex items-center justify-center shrink-0 w-10 h-10 transition-colors shadow-sm" title="Upload do Computador">
-                                                <Upload className="w-4 h-4" />
+                                            <label className="cursor-pointer bg-purple-500 hover:bg-purple-600 text-white p-2 rounded-md flex items-center justify-center shrink-0 h-10 transition-colors shadow-sm w-full sm:w-10">
+                                                <div className="flex items-center gap-2 sm:hidden">
+                                                    <Upload className="w-4 h-4" />
+                                                    <span className="text-sm font-medium">Enviar Foto</span>
+                                                </div>
+                                                <Upload className="w-4 h-4 hidden sm:block" />
                                                 <input 
                                                     type="file" 
                                                     className="hidden" 
@@ -412,10 +430,10 @@ const AdminPanel: React.FC<AdminPanelProps> = ({
             {/* Footer */}
             {isAuthenticated && (
               <div className="p-4 bg-white border-t shrink-0 flex justify-end gap-3 z-10">
-                <Button variant="secondary" onClick={onClose}>Cancelar</Button>
-                <Button className="bg-green-600 hover:bg-green-700 text-white" onClick={handleSaveChanges}>
+                <Button variant="secondary" onClick={onClose} className="flex-1 sm:flex-none">Cancelar</Button>
+                <Button className="bg-green-600 hover:bg-green-700 text-white flex-1 sm:flex-none" onClick={handleSaveChanges}>
                   <Save className="w-4 h-4 mr-2" />
-                  Salvar Tudo
+                  Salvar
                 </Button>
               </div>
             )}

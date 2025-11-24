@@ -135,7 +135,7 @@ const App: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen relative font-sans bg-[#ececec]">
+    <div className="min-h-screen relative font-sans bg-[#ececec] overflow-x-hidden">
       <Navbar whatsappLink={whatsappLink} />
       <ParticleEffect />
       <RewardsModal isOpen={isRewardsOpen} onClose={() => setIsRewardsOpen(false)} points={points} />
@@ -152,15 +152,15 @@ const App: React.FC = () => {
 
       <motion.button 
         onClick={() => setIsRewardsOpen(true)}
-        className="fixed top-24 right-4 z-50 bg-gradient-to-r from-amber-500 to-yellow-600 text-white px-6 py-3 rounded-full shadow-2xl border border-yellow-400/30 backdrop-blur-sm cursor-pointer hover:scale-105 active:scale-95 transition-transform"
+        className="fixed top-24 right-4 z-40 bg-gradient-to-r from-amber-500 to-yellow-600 text-white px-4 py-2 md:px-6 md:py-3 rounded-full shadow-2xl border border-yellow-400/30 backdrop-blur-sm cursor-pointer hover:scale-105 active:scale-95 transition-transform"
         initial={{ scale: 0, x: 100 }}
         animate={{ scale: 1, x: 0 }}
         whileHover={{ scale: 1.05 }}
       >
         <div className="flex items-center gap-2">
-          <Trophy className="w-5 h-5 fill-yellow-200 text-yellow-100" />
-          <span className="font-bold text-lg drop-shadow-md">{points} pts</span>
-          <Sparkles className="w-4 h-4 text-yellow-200 animate-pulse" />
+          <Trophy className="w-4 h-4 md:w-5 md:h-5 fill-yellow-200 text-yellow-100" />
+          <span className="font-bold text-sm md:text-lg drop-shadow-md">{points} pts</span>
+          <Sparkles className="w-3 h-3 md:w-4 md:h-4 text-yellow-200 animate-pulse" />
         </div>
       </motion.button>
 
@@ -197,26 +197,26 @@ const App: React.FC = () => {
         id="home"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        className="relative overflow-hidden min-h-screen flex flex-col justify-center pt-20"
+        className="relative overflow-hidden min-h-screen flex flex-col justify-center pt-24 md:pt-20 pb-10"
       >
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(196,155,43,0.15),transparent_60%)] pointer-events-none" />
         
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-16 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
           <motion.div 
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="text-center mb-12"
+            className="text-center mb-8 md:mb-12"
           >
             <motion.div 
-              className="flex justify-center mb-8"
+              className="flex justify-center mb-6 md:mb-8"
               whileHover={{ scale: 1.1, rotate: [0, -5, 5, 0] }}
               transition={{ duration: 0.5 }}
             >
               <img 
                 src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/user_6903c95d0740045b5e75a1f4/724c6f9fe_WhatsAppImage2025-10-30at173041.jpg"
                 alt="Medellín Relógios"
-                className="h-32 md:h-48 object-contain drop-shadow-2xl rounded-full"
+                className="h-28 w-28 md:h-48 md:w-48 object-contain drop-shadow-2xl rounded-full"
                 style={{ 
                   filter: 'drop-shadow(0 0 30px rgba(196,155,43,0.6)) brightness(1.1) contrast(1.2)',
                   mixBlendMode: 'multiply'
@@ -225,7 +225,7 @@ const App: React.FC = () => {
             </motion.div>
             
             <motion.h1 
-              className="text-4xl md:text-6xl lg:text-8xl font-black text-gray-900 mb-6 tracking-tighter"
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-black text-gray-900 mb-6 tracking-tighter"
               animate={{ 
                 textShadow: [
                   '0 0 20px rgba(196,155,43,0.0)',
@@ -241,20 +241,20 @@ const App: React.FC = () => {
               </span>
             </motion.h1>
             
-            <p className="text-xl md:text-2xl text-gray-600 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+            <p className="text-lg md:text-2xl text-gray-600 mb-8 md:mb-10 max-w-2xl mx-auto font-light leading-relaxed px-4">
               Mais que tempo. <strong className="font-semibold text-gray-900">Presença, atitude e respeito.</strong> 🔥
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center px-4">
               <motion.div
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => handleInteraction(50)}
-                className="inline-block w-full sm:w-auto"
+                className="w-full sm:w-auto"
               >
                 <Button 
                   size="lg" 
-                  className="w-full sm:w-auto bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-white px-10 py-8 text-xl font-bold shadow-xl hover:shadow-2xl hover:shadow-amber-500/30 transition-all duration-300 relative overflow-hidden group rounded-2xl"
+                  className="w-full sm:w-auto bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-white px-8 md:px-10 py-6 md:py-8 text-lg md:text-xl font-bold shadow-xl hover:shadow-2xl hover:shadow-amber-500/30 transition-all duration-300 relative overflow-hidden group rounded-2xl"
                   onClick={() => window.open(whatsappLink, '_blank')}
                 >
                   <motion.div
@@ -264,21 +264,21 @@ const App: React.FC = () => {
                     style={{ opacity: 0.3 }}
                   />
                   <div className="flex items-center justify-center gap-3 relative z-10">
-                    <MessageCircle className="w-6 h-6" />
+                    <MessageCircle className="w-5 h-5 md:w-6 md:h-6" />
                     <span>Garantir o meu agora</span>
-                    <Zap className="w-5 h-5 fill-yellow-200 text-yellow-200" />
+                    <Zap className="w-4 h-4 md:w-5 md:h-5 fill-yellow-200 text-yellow-200" />
                   </div>
                 </Button>
               </motion.div>
               
               <motion.div
                 whileHover={{ scale: 1.05 }}
-                className="inline-block w-full sm:w-auto"
+                className="w-full sm:w-auto"
               >
                 <Button 
                    size="lg"
                    variant="outline"
-                   className="w-full sm:w-auto px-10 py-8 text-lg bg-white/50 backdrop-blur-sm border-2 border-gray-300 text-gray-700 hover:bg-white rounded-2xl"
+                   className="w-full sm:w-auto px-8 md:px-10 py-6 md:py-8 text-lg bg-white/50 backdrop-blur-sm border-2 border-gray-300 text-gray-700 hover:bg-white rounded-2xl"
                    onClick={() => {
                      const el = document.getElementById('collection');
                      el?.scrollIntoView({ behavior: 'smooth' });
@@ -295,10 +295,10 @@ const App: React.FC = () => {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5 }}
             >
-              <Badge className="bg-red-500 border-red-600 text-white px-4 py-1.5 text-sm font-bold animate-pulse shadow-lg shadow-red-500/20">
+              <Badge className="bg-red-500 border-red-600 text-white px-3 py-1 md:px-4 md:py-1.5 text-xs md:text-sm font-bold animate-pulse shadow-lg shadow-red-500/20">
                 🔥 OFERTA LIMITADA
               </Badge>
-              <Badge className="bg-green-600 border-green-700 text-white px-4 py-1.5 text-sm font-bold shadow-lg shadow-green-600/20">
+              <Badge className="bg-green-600 border-green-700 text-white px-3 py-1 md:px-4 md:py-1.5 text-xs md:text-sm font-bold shadow-lg shadow-green-600/20">
                 ✨ ENTREGA RÁPIDA
               </Badge>
             </motion.div>
@@ -308,7 +308,7 @@ const App: React.FC = () => {
             initial={{ y: 30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.4 }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mt-16"
+            className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mt-10 md:mt-16"
           >
             <motion.div
               whileHover={{ scale: 1.05, rotate: [0, -2, 2, 0] }}
@@ -319,9 +319,9 @@ const App: React.FC = () => {
                   animate={{ rotate: 360 }}
                   transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
                 >
-                  <Shield className="w-12 h-12 text-amber-600 mb-4 mx-auto drop-shadow-md" />
+                  <Shield className="w-10 h-10 md:w-12 md:h-12 text-amber-600 mb-4 mx-auto drop-shadow-md" />
                 </motion.div>
-                <h3 className="font-bold text-center mb-2 text-xl text-gray-800">Garantia Nacional</h3>
+                <h3 className="font-bold text-center mb-2 text-lg md:text-xl text-gray-800">Garantia Nacional</h3>
                 <p className="text-sm text-gray-600 text-center">6 meses de proteção total contra defeitos.</p>
                 <Badge className="mt-4 mx-auto block w-fit bg-amber-100 text-amber-700 border-amber-200 font-bold">+10 pts</Badge>
               </Card>
@@ -336,9 +336,9 @@ const App: React.FC = () => {
                   animate={{ y: [-3, 3, -3] }}
                   transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  <Truck className="w-12 h-12 text-blue-600 mb-4 mx-auto drop-shadow-md" />
+                  <Truck className="w-10 h-10 md:w-12 md:h-12 text-blue-600 mb-4 mx-auto drop-shadow-md" />
                 </motion.div>
-                <h3 className="font-bold text-center mb-2 text-xl text-gray-800">Entrega Rápida</h3>
+                <h3 className="font-bold text-center mb-2 text-lg md:text-xl text-gray-800">Entrega Rápida</h3>
                 <p className="text-sm text-gray-600 text-center">Enviamos para todo o Brasil com rastreio.</p>
                 <Badge className="mt-4 mx-auto block w-fit bg-blue-100 text-blue-700 border-blue-200 font-bold">+10 pts</Badge>
               </Card>
@@ -353,9 +353,9 @@ const App: React.FC = () => {
                   animate={{ scale: [1, 1.1, 1] }}
                   transition={{ duration: 2, repeat: Infinity }}
                 >
-                  <Crown className="w-12 h-12 text-purple-600 mb-4 mx-auto drop-shadow-md" />
+                  <Crown className="w-10 h-10 md:w-12 md:h-12 text-purple-600 mb-4 mx-auto drop-shadow-md" />
                 </motion.div>
-                <h3 className="font-bold text-center mb-2 text-xl text-gray-800">Qualidade Premium</h3>
+                <h3 className="font-bold text-center mb-2 text-lg md:text-xl text-gray-800">Qualidade Premium</h3>
                 <p className="text-sm text-gray-600 text-center">Acabamento luxuoso e materiais de primeira.</p>
                 <Badge className="mt-4 mx-auto block w-fit bg-purple-100 text-purple-700 border-purple-200 font-bold">+10 pts</Badge>
               </Card>
@@ -386,10 +386,10 @@ const App: React.FC = () => {
               </Badge>
             </motion.div>
 
-            <h2 className="text-4xl md:text-5xl font-bold mb-8 text-gray-900 tracking-tight">
+            <h2 className="text-3xl md:text-5xl font-bold mb-6 md:mb-8 text-gray-900 tracking-tight">
               Quem somos
             </h2>
-            <p className="text-lg md:text-xl text-gray-600 leading-relaxed">
+            <p className="text-lg md:text-xl text-gray-600 leading-relaxed px-2">
               A <strong className="text-amber-600">Medellín Relógios</strong> é uma marca brasileira que redefine o conceito de estilo e confiança. 
               Há anos no mercado, já enviamos relógios para todos os estados do Brasil e conquistamos 
               clientes em cada canto do país. Nossa missão é entregar mais que tempo — é entregar 
@@ -401,12 +401,12 @@ const App: React.FC = () => {
 
       {/* Artists Section */}
       <section id="artists" className="py-16 md:py-24 relative bg-[#ececec] overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-7xl mx-auto px-0 sm:px-6 lg:px-8 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="text-center mb-10 md:mb-16 px-4"
           >
             <motion.div
               animate={{ rotate: [0, 5, -5, 0] }}
@@ -419,20 +419,21 @@ const App: React.FC = () => {
               </Badge>
             </motion.div>
 
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 tracking-tight">
+            <h2 className="text-3xl md:text-5xl font-bold mb-4 text-gray-900 tracking-tight">
               Reconhecimento Nacional
             </h2>
             <p className="text-xl text-gray-600">Artistas que confiam na Medellín 🎤</p>
           </motion.div>
 
-          {/* Horizontal Scroll Container */}
-          <div className="flex gap-6 overflow-x-auto pb-8 pt-4 snap-x snap-mandatory scrollbar-hide px-4 -mx-4 md:mx-0 md:px-0 md:grid md:grid-cols-4 lg:grid-cols-7 md:overflow-visible justify-items-center">
+          {/* Horizontal Scroll Container - Optimized for Mobile */}
+          <div className="flex gap-4 md:gap-6 overflow-x-auto pb-8 pt-4 snap-x snap-mandatory scrollbar-hide px-6 md:mx-0 md:px-0 md:grid md:grid-cols-4 lg:grid-cols-7 md:overflow-visible justify-items-center">
             {artists.map((artist, index) => (
-              <ArtistCard 
-                key={index} 
-                artist={artist} 
-                onInteract={() => handleInteraction(5)}
-              />
+              <div key={index} className="snap-center shrink-0 first:pl-2 last:pr-2">
+                <ArtistCard 
+                  artist={artist} 
+                  onInteract={() => handleInteraction(5)}
+                />
+              </div>
             ))}
           </div>
         </div>
@@ -445,7 +446,7 @@ const App: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="text-center mb-10 md:mb-16"
           >
             <motion.div
               animate={{ scale: [1, 1.05, 1] }}
@@ -458,13 +459,13 @@ const App: React.FC = () => {
               </Badge>
             </motion.div>
 
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 tracking-tight">
+            <h2 className="text-3xl md:text-5xl font-bold mb-4 text-gray-900 tracking-tight">
               Modelos em Destaque
             </h2>
             <p className="text-xl text-gray-600">Escolha o estilo que define você ⌚</p>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
             {products.map((product, index) => (
               <motion.div
                 key={product.id}
@@ -491,7 +492,7 @@ const App: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="text-center mb-10 md:mb-16"
           >
             <div className="flex justify-center mb-4 gap-1">
               {[...Array(5)].map((_, i) => (
@@ -500,17 +501,17 @@ const App: React.FC = () => {
                   animate={{ rotate: [0, 360], scale: [1, 1.2, 1] }}
                   transition={{ duration: 3, delay: i * 0.2, repeat: Infinity }}
                 >
-                  <Star className="w-8 h-8 fill-amber-400 text-amber-400 drop-shadow-sm" />
+                  <Star className="w-6 h-6 md:w-8 md:h-8 fill-amber-400 text-amber-400 drop-shadow-sm" />
                 </motion.div>
               ))}
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 tracking-tight">
+            <h2 className="text-3xl md:text-5xl font-bold mb-4 text-gray-900 tracking-tight">
               O que dizem nossos clientes
             </h2>
             <p className="text-xl text-gray-600">Milhares de clientes satisfeitos em todo Brasil 🌟</p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {testimonials.map((testimonial, index) => (
               <motion.div
                 key={index}
@@ -576,11 +577,11 @@ const App: React.FC = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => handleInteraction(100)}
-              className="inline-block"
+              className="inline-block w-full sm:w-auto"
             >
               <Button 
                 size="lg" 
-                className="bg-white text-amber-700 hover:bg-gray-50 px-10 py-8 text-xl font-bold shadow-2xl shadow-black/20 relative overflow-hidden group rounded-2xl"
+                className="w-full sm:w-auto bg-white text-amber-700 hover:bg-gray-50 px-10 py-8 text-xl font-bold shadow-2xl shadow-black/20 relative overflow-hidden group rounded-2xl"
                 onClick={() => window.open(whatsappLink, '_blank')}
               >
                 <motion.div
@@ -589,7 +590,7 @@ const App: React.FC = () => {
                   transition={{ duration: 1.5, repeat: Infinity }}
                   style={{ opacity: 0.5 }}
                 />
-                <div className="flex items-center gap-3 relative z-10">
+                <div className="flex items-center justify-center gap-3 relative z-10">
                   <MessageCircle className="w-6 h-6" />
                   <span>Falar com o time Medellín</span>
                   <Sparkles className="w-6 h-6 animate-pulse" />
@@ -622,10 +623,10 @@ const App: React.FC = () => {
           
           <button 
             onClick={() => setIsAdminOpen(true)}
-            className="mt-8 text-gray-800 hover:text-gray-600 text-xs flex items-center gap-1 mx-auto transition-colors"
+            className="mt-8 py-4 px-6 text-gray-600 hover:text-white text-xs flex items-center justify-center gap-2 mx-auto transition-colors rounded-full hover:bg-white/5"
           >
-            <Settings className="w-3 h-3" />
-            Admin
+            <Settings className="w-4 h-4" />
+            Acesso do Dono
           </button>
         </div>
       </footer>
@@ -634,7 +635,7 @@ const App: React.FC = () => {
         href={whatsappLink}
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white rounded-full p-4 md:p-5 shadow-2xl flex items-center gap-3 z-50 transition-all duration-300 border-2 border-white/20"
+        className="fixed bottom-6 right-4 md:right-6 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white rounded-full p-4 md:p-5 shadow-2xl flex items-center gap-3 z-50 transition-all duration-300 border-2 border-white/20"
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         whileHover={{ scale: 1.1, rotate: [0, -5, 5, 0] }}
