@@ -1,7 +1,6 @@
-
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MessageCircle, Star, Crown, Shield, Truck, Sparkles, Zap, Gift, Trophy, Award } from "lucide-react";
+import { MessageCircle, Star, Crown, Shield, Truck, Sparkles, Zap, Gift, Trophy, Award, Settings } from "lucide-react";
 import { Button } from "./components/ui/Button";
 import { Card } from "./components/ui/Card";
 import { Badge } from "./components/ui/Badge";
@@ -11,7 +10,45 @@ import ArtistCard from "./components/ArtistCard";
 import Navbar from "./components/Navbar";
 import RewardsModal from "./components/RewardsModal";
 import ProductSpotlight from "./components/ProductSpotlight";
+import AdminPanel from "./components/AdminPanel";
 import { Product, Testimonial, Artist } from "./types";
+
+const defaultProducts: Product[] = [
+  {
+    id: 1,
+    name: "Casio Retro",
+    image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6903cdd194e55e1e5bf83bec/0bf290b8a_WhatsAppImage2025-10-30at175258.jpg",
+    description: "Elegância atemporal em cada detalhe"
+  },
+  {
+    id: 2,
+    name: "G-Shock Digital",
+    image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6903cdd194e55e1e5bf83bec/a171b8855_WhatsAppImage2025-10-30at175259.jpg",
+    description: "Sofisticação que impressiona"
+  },
+  {
+    id: 3,
+    name: "Invicta Yakuza",
+    image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6903cdd194e55e1e5bf83bec/2cec5eb8a_WhatsAppImage2025-10-30at1752591.jpg",
+    description: "O símbolo do sucesso"
+  },
+  {
+    id: 4,
+    name: "G-Shock Steel",
+    image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6903cdd194e55e1e5bf83bec/dbacdb594_WhatsAppImage2025-10-30at1752592.jpg",
+    description: "Estilo urbano refinado"
+  }
+];
+
+const defaultArtists: Artist[] = [
+  { id: 1, name: "Joãozinho VT", image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6903cdd194e55e1e5bf83bec/b809f2982_WhatsAppImage2025-10-30at180039.jpeg" },
+  { id: 2, name: "Dj RD", image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6903cdd194e55e1e5bf83bec/0e4a50f1e_WhatsAppImage2025-10-30at1800381.jpeg" },
+  { id: 3, name: "Mc Jk", image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6903cdd194e55e1e5bf83bec/e701a4482_WhatsAppImage2025-10-30at180038.jpeg" },
+  { id: 4, name: "DJ Mesquita", image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6903cdd194e55e1e5bf83bec/7c7fa496b_WhatsAppImage2025-10-30at1800382.jpeg" },
+  { id: 5, name: "Mc Tuto", image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6903cdd194e55e1e5bf83bec/1d07ebf17_WhatsAppImage2025-10-30at1800391.jpeg" },
+  { id: 6, name: "Vine7", image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6903cdd194e55e1e5bf83bec/987acb330_WhatsAppImage2025-10-30at1800384.jpeg" },
+  { id: 7, name: "Dj Britis", image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6903cdd194e55e1e5bf83bec/ee5b8e711_WhatsAppImage2025-10-30at1800383.jpeg" }
+];
 
 const App: React.FC = () => {
   const whatsappNumber = "5527999592488";
@@ -19,33 +56,41 @@ const App: React.FC = () => {
   const [showConfetti, setShowConfetti] = useState(false);
   const [points, setPoints] = useState(0);
   const [isRewardsOpen, setIsRewardsOpen] = useState(false);
-
-  const products: Product[] = [
-    {
-      id: 1,
-      name: "Casio Retro",
-      image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6903cdd194e55e1e5bf83bec/0bf290b8a_WhatsAppImage2025-10-30at175258.jpg",
-      description: "Elegância atemporal em cada detalhe"
-    },
-    {
-      id: 2,
-      name: "G-Shock Digital",
-      image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6903cdd194e55e1e5bf83bec/a171b8855_WhatsAppImage2025-10-30at175259.jpg",
-      description: "Sofisticação que impressiona"
-    },
-    {
-      id: 3,
-      name: "Invicta Yakuza",
-      image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6903cdd194e55e1e5bf83bec/2cec5eb8a_WhatsAppImage2025-10-30at1752591.jpg",
-      description: "O símbolo do sucesso"
-    },
-    {
-      id: 4,
-      name: "G-Shock Steel",
-      image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6903cdd194e55e1e5bf83bec/dbacdb594_WhatsAppImage2025-10-30at1752592.jpg",
-      description: "Estilo urbano refinado"
+  
+  // Admin & Products/Artists State
+  const [isAdminOpen, setIsAdminOpen] = useState(false);
+  
+  const [products, setProducts] = useState<Product[]>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('medellin_products');
+      if (saved) return JSON.parse(saved);
     }
-  ];
+    return defaultProducts;
+  });
+
+  const [artists, setArtists] = useState<Artist[]>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('medellin_artists');
+      if (saved) return JSON.parse(saved);
+    }
+    return defaultArtists;
+  });
+
+  // Save to local storage
+  useEffect(() => {
+    localStorage.setItem('medellin_products', JSON.stringify(products));
+  }, [products]);
+
+  useEffect(() => {
+    localStorage.setItem('medellin_artists', JSON.stringify(artists));
+  }, [artists]);
+
+  const handleResetProducts = () => {
+    if(confirm("Deseja voltar para os produtos e artistas originais?")) {
+      setProducts(defaultProducts);
+      setArtists(defaultArtists);
+    }
+  };
 
   const testimonials: Testimonial[] = [
     { stars: 5, text: "Chegou rápido e com qualidade absurda. Já quero outro modelo!", author: "Carlos M." },
@@ -54,16 +99,6 @@ const App: React.FC = () => {
     { stars: 5, text: "Superou todas as expectativas. Vale cada centavo!", author: "Lucas P." },
     { stars: 5, text: "Recebi vários elogios. Qualidade premium!", author: "Pedro H." },
     { stars: 5, text: "Melhor investimento que fiz. Recomendo!", author: "Thiago R." }
-  ];
-
-  const artists: Artist[] = [
-    { name: "Joãozinho VT", image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6903cdd194e55e1e5bf83bec/b809f2982_WhatsAppImage2025-10-30at180039.jpeg" },
-    { name: "Dj RD", image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6903cdd194e55e1e5bf83bec/0e4a50f1e_WhatsAppImage2025-10-30at1800381.jpeg" },
-    { name: "Mc Jk", image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6903cdd194e55e1e5bf83bec/e701a4482_WhatsAppImage2025-10-30at180038.jpeg" },
-    { name: "DJ Mesquita", image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6903cdd194e55e1e5bf83bec/7c7fa496b_WhatsAppImage2025-10-30at1800382.jpeg" },
-    { name: "Mc Tuto", image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6903cdd194e55e1e5bf83bec/1d07ebf17_WhatsAppImage2025-10-30at1800391.jpeg" },
-    { name: "Vine7", image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6903cdd194e55e1e5bf83bec/987acb330_WhatsAppImage2025-10-30at1800384.jpeg" },
-    { name: "Dj Britis", image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6903cdd194e55e1e5bf83bec/ee5b8e711_WhatsAppImage2025-10-30at1800383.jpeg" }
   ];
 
   const handleInteraction = useCallback((pointsToAdd: number) => {
@@ -104,6 +139,16 @@ const App: React.FC = () => {
       <Navbar whatsappLink={whatsappLink} />
       <ParticleEffect />
       <RewardsModal isOpen={isRewardsOpen} onClose={() => setIsRewardsOpen(false)} points={points} />
+      
+      <AdminPanel 
+        isOpen={isAdminOpen} 
+        onClose={() => setIsAdminOpen(false)} 
+        products={products} 
+        setProducts={setProducts}
+        artists={artists}
+        setArtists={setArtists}
+        onReset={handleResetProducts}
+      />
 
       <motion.button 
         onClick={() => setIsRewardsOpen(true)}
@@ -574,6 +619,14 @@ const App: React.FC = () => {
           <p className="text-xl font-semibold mb-3 text-white">@medellinrelogios</p>
           <p className="text-gray-500 text-lg">Medellín Relógios — presença que impressiona. ✨</p>
           <p className="text-gray-600 text-sm mt-8">&copy; {new Date().getFullYear()} Todos os direitos reservados.</p>
+          
+          <button 
+            onClick={() => setIsAdminOpen(true)}
+            className="mt-8 text-gray-800 hover:text-gray-600 text-xs flex items-center gap-1 mx-auto transition-colors"
+          >
+            <Settings className="w-3 h-3" />
+            Admin
+          </button>
         </div>
       </footer>
 
